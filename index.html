@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="te">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TET English Paper-1 - Part 9</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; background: #f0f4f8; padding: 20px; line-height: 1.6; }
+        .container { max-width: 900px; margin: 0 auto; background: white; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); overflow: hidden; }
+        .header { background: linear-gradient(135deg, #2c3e50, #34495e); color: white; padding: 25px; text-align: center; }
+        .timer-bar { background: #dceaf5; padding: 15px; display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #bdc3c7; position: sticky; top: 0; z-index: 100; }
+        .quiz-body { padding: 25px; }
+        .question-card { margin-bottom: 30px; padding: 20px; border: 1px solid #eee; border-radius: 10px; background: #fff; border-left: 5px solid #2c3e50; }
+        .question-text { font-size: 1.1rem; font-weight: 600; margin-bottom: 15px; color: #333; }
+        .option-item label { display: block; padding: 12px; border: 1px solid #ddd; border-radius: 8px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .option-item label:hover { background: #f0f4f8; border-color: #2c3e50; }
+        #submit-btn { width: 100%; padding: 15px; background: #2c3e50; color: white; border: none; border-radius: 8px; font-size: 1.2rem; cursor: pointer; font-weight: bold; }
+        #result-section { display: none; padding: 30px; text-align: center; }
+        .score-circle { width: 150px; height: 150px; border-radius: 50%; background: #2c3e50; color: white; display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 20px auto; font-weight: bold; }
+        .review-card { padding: 20px; margin-bottom: 20px; border-radius: 10px; text-align: left; border: 1px solid #ddd; }
+        .correct-card { border-left: 5px solid #28a745; background: #f4fff6; }
+        .wrong-card { border-left: 5px solid #dc3545; background: #fff5f5; }
+        .explanation { margin-top: 10px; padding: 12px; background: #f0f4f8; border-radius: 5px; font-size: 0.95rem; color: #2c3e50; border: 1px dashed #34495e; }
+        .footer { background: #333; color: white; padding: 25px; text-align: center; font-size: 0.9rem; border-top: 4px solid #2c3e50; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="header">
+        <h1>TET English Paper-1: Part 9</h1>
+        <p>Articles, Prepositions, Spelling & Punctuation</p>
+    </div>
+
+    <div class="timer-bar">
+        <div id="timer" style="font-weight: bold; color: #2c3e50; font-size: 1.2rem;">Time Left: 30:00</div>
+        <div id="q-counter">Questions: 30</div>
+    </div>
+
+    <div class="quiz-body" id="quiz-area">
+        <form id="quizForm">
+            <div id="questions-container"></div>
+            <button type="button" id="submit-btn" onclick="submitQuiz()">Submit Results / ఫలితాలు చూడండి</button>
+        </form>
+    </div>
+
+    <div id="result-section">
+        <h2>Grammar Proficiency Report</h2>
+        <div class="score-circle" id="score-val">0%</div>
+        <p id="marks-summary" style="margin-bottom: 20px; font-size: 1.2rem;"></p>
+        <div id="review-container"></div>
+        <button onclick="location.reload()" style="padding: 10px 20px; cursor:pointer; background:#333; color:white; border:none; border-radius:5px;">Restart Test</button>
+    </div>
+
+    <div class="footer">
+        <p style="font-size: 1.1rem; font-weight: bold; margin-bottom: 5px;">A MUNINDER RAJU</p>
+        <p>HM CHINCHOLI B, NIRMAL DIST</p>
+        <p>Email: muninderadluri@gmail.com</p>
+    </div>
+</div>
+
+<script>
+    const questions = [
+        { q: "1. Copper is ____ useful metal.", options: ["a", "an", "the", "No article"], correct: 0, exp: "Useful starts with a consonant sound 'Yoo'. So we use 'a'. | Useful 'యు' శబ్దంతో మొదలవుతుంది, కావున 'a' వాడాలి." },
+        { q: "2. He is ____ university student.", options: ["a", "an", "the", "No article"], correct: 0, exp: "University starts with 'Yoo' sound (consonant). | 'University' హల్లు శబ్దంతో మొదలవుతుంది కాబట్టి 'a' వస్తుంది." },
+        { q: "3. Choose the correctly spelled word:", options: ["Recieve", "Receive", "Receve", "Resieve"], correct: 1, exp: "The rule is 'i' before 'e', except after 'c'. | 'c' తర్వాత 'ei' రావాలి. కావున Receive సరైనది." },
+        { q: "4. Which punctuation mark is missing: 'Hurrah we won the match'", options: ["Question mark (?)", "Exclamation mark (!)", "Comma (,)", "Full stop (.)"], correct: 1, exp: "'Hurrah' is an interjection. It needs an exclamation mark. | ఆశ్చర్యార్థక పదాల తర్వాత '!' ఉండాలి." },
+        { q: "5. I have been waiting for you ____ two hours.", options: ["since", "for", "from", "at"], correct: 1, exp: "Use 'for' for a period/duration of time. | సమయ కాలపరిమితిని తెలిపేటప్పుడు 'for' వాడాలి." },
+        { q: "6. She is afraid ____ spiders.", options: ["of", "to", "with", "at"], correct: 0, exp: "Fixed preposition: Afraid of. | 'Afraid' తర్వాత ఎల్లప్పుడూ 'of' వస్తుంది." },
+        { q: "7. He is ____ M.L.A.", options: ["a", "an", "the", "No article"], correct: 1, exp: "M.L.A. starts with vowel sound 'Em' (A). | 'M' పలికినప్పుడు అచ్చు శబ్దం వస్తుంది, కాబట్టి 'an' వాడాలి." },
+        { q: "8. Choose the correct spelling:", options: ["Comittee", "Committee", "Comitee", "Commitee"], correct: 1, exp: "Committee has double m, double t, and double e. | ఇది గుర్తుంచుకోవాల్సిన ముఖ్యమైన స్పెల్లింగ్." },
+        { q: "9. Look ____ the blackboard.", options: ["on", "at", "in", "to"], correct: 1, exp: "We use 'at' to indicate a specific direction or focus. | దృష్టిని కేంద్రీకరించేటప్పుడు 'at' వాడతాము." },
+        { q: "10. ____ Ganga is a holy river.", options: ["A", "An", "The", "No article"], correct: 2, exp: "We use 'The' before names of rivers. | నదుల పేర్ల ముందు 'The' వాడాలి." },
+        { q: "11. Identify the correctly punctuated sentence:", options: ["rishi said, I am going.", "Rishi said, 'I am going.'", "Rishi said 'I am going'", "Rishi said, I am going?"], correct: 1, exp: "Direct speech needs a comma and quotation marks. | ప్రత్యక్ష కథనంలో కామా మరియు కొటేషన్ మార్క్స్ ఉండాలి." },
+        { q: "12. He congratulated me ____ my success.", options: ["on", "for", "at", "with"], correct: 0, exp: "Fixed preposition: Congratulate on. | అభినందించేటప్పుడు 'on' వాడాలి." },
+        { q: "13. I am ____ honest man.", options: ["a", "an", "the", "No article"], correct: 1, exp: "Honest has a silent 'h', starts with 'O' sound. | Honest లో 'H' సైలెంట్, కాబట్టి 'an' వస్తుంది." },
+        { q: "14. Choose the correctly spelled word:", options: ["Separate", "Seperate", "Saparate", "Seperat"], correct: 0, exp: "Common error word. Remember 'a' after 'p'. | Separate లో 'p' తర్వాత 'a' వస్తుంది." },
+        { q: "15. The cat is hiding ____ the bed.", options: ["under", "on", "at", "over"], correct: 0, exp: "Under indicates a position below something. | మంచం కింద ఉన్నప్పుడు 'under' వాడాలి." },
+        { q: "16. He goes to school ____ bus.", options: ["with", "by", "in", "on"], correct: 1, exp: "Use 'by' for modes of transport. | ప్రయాణ సాధనాల ముందు 'by' వాడాలి." },
+        { q: "17. ____ Sun shines brightly.", options: ["A", "An", "The", "No article"], correct: 2, exp: "Use 'The' for unique objects in nature. | విశ్వంలో ఒకే రకంగా ఉండే వస్తువుల ముందు 'The' వాడాలి." },
+        { q: "18. Choose the correct spelling:", options: ["Necessery", "Necessary", "Neccessary", "Nessesary"], correct: 1, exp: "One 'c' and double 's'. | Necessary లో ఒక 'c' మరియు రెండు 's' లు ఉంటాయి." },
+        { q: "19. Punctuate: 'don't touch my book'", options: ["Don't touch my book.", "dont touch my book", "Don't touch my book!", "Both 1 and 3 are possible"], correct: 3, exp: "Sentences start with capital letters and end with punctuation. | వాక్యం క్యాపిటల్ లెటర్ తో మొదలై విరామ చిహ్నంతో ముగియాలి." },
+        { q: "20. She has been living here ____ 2015.", options: ["for", "since", "from", "in"], correct: 1, exp: "Use 'since' for a specific point in time. | కచ్చితమైన సమయం/సంవత్సరం తెలిపేటప్పుడు 'since' వాడాలి." },
+        { q: "21. Sri Lanka is ____ island.", options: ["a", "an", "the", "No article"], correct: 1, exp: "Island starts with 'I' vowel sound. | అచ్చు శబ్దంతో మొదలవుతుంది కాబట్టి 'an' వస్తుంది." },
+        { q: "22. Choose the correct spelling:", options: ["Occurrence", "Ocurence", "Occurence", "Occurrance"], correct: 0, exp: "Double 'c' and double 'r'. | Occurrence లో 'c' మరియు 'r' రెండూ రెండేసి ఉంటాయి." },
+        { q: "23. He jumped ____ the river.", options: ["in", "into", "at", "to"], correct: 1, exp: "Into indicates movement towards the inside of something. | గమనాన్ని (Movement) సూచించేటప్పుడు 'into' వాడాలి." },
+        { q: "24. I have ____ one-rupee note.", options: ["a", "an", "the", "No article"], correct: 0, exp: "One starts with 'Wa' consonant sound. | 'One' పలికినప్పుడు 'వ' శబ్దం వస్తుంది, కాబట్టి 'a' వాడాలి." },
+        { q: "25. He is good ____ Mathematics.", options: ["in", "at", "with", "on"], correct: 1, exp: "Use 'good at' for skills/subjects. | ఒక సబ్జెక్టులో నైపుణ్యం ఉంటే 'good at' అనాలి." },
+        { q: "26. Correct spelling of 'vacuum':", options: ["Vaccum", "Vacuum", "Vacum", "Vakuum"], correct: 1, exp: "Vacuum has one 'c' and double 'u'. | Vacuum లో ఒక 'c' మరియు రెండు 'u' లు ఉంటాయి." },
+        { q: "27. Punctuate: 'wheres rani'", options: ["Wheres rani?", "Where's Rani?", "Where's rani", "where is Rani"], correct: 1, exp: "Needs apostrophe, capital letter for Name, and question mark. | అపాస్ట్రఫీ, పేరుకు క్యాపిటల్ లెటర్, క్వశ్చన్ మార్క్ ఉండాలి." },
+        { q: "28. Apples are sold ____ the kilo.", options: ["in", "at", "by", "on"], correct: 2, exp: "By is used to show the unit of measure. | కొలత ప్రమాణాన్ని తెలిపేటప్పుడు 'by' వాడాలి." },
+        { q: "29. It is ____ hour's drive.", options: ["a", "an", "the", "No article"], correct: 1, exp: "Hour has silent 'h', starts with vowel sound. | 'Hour' లో 'H' సైలెంట్, కాబట్టి 'an' వస్తుంది." },
+        { q: "30. Divide this cake ____ Ravi and Somu.", options: ["among", "between", "with", "to"], correct: 1, exp: "Between is used for two people. | ఇద్దరి మధ్య పంచేటప్పుడు 'between' వాడాలి." }
+    ];
+
+    function renderQuestions() {
+        const container = document.getElementById('questions-container');
+        questions.forEach((q, index) => {
+            let optionsHtml = q.options.map((opt, i) => `
+                <div class="option-item">
+                    <label><input type="radio" name="q${index}" value="${i}"> ${opt}</label>
+                </div>
+            `).join('');
+            container.innerHTML += `<div class="question-card"><div class="question-text">${q.q}</div>${optionsHtml}</div>`;
+        });
+    }
+
+    function submitQuiz() {
+        let score = 0;
+        let reviewHtml = "";
+        questions.forEach((q, index) => {
+            const selected = document.querySelector(`input[name="q${index}"]:checked`);
+            const userAns = selected ? parseInt(selected.value) : -1;
+            const isCorrect = userAns === q.correct;
+            if (isCorrect) score++;
+            reviewHtml += `<div class="review-card ${isCorrect ? 'correct-card' : 'wrong-card'}">
+                <p><strong>Q${index + 1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAns === -1 ? 'Not Answered' : q.options[userAns]}</p>
+                ${!isCorrect ? `<p style="color:green; font-weight:bold;">Correct Answer: ${q.options[q.correct]}</p>` : ''}
+                <div class="explanation"><strong>Logic / వివరణ:</strong> ${q.exp}</div>
+            </div>`;
+        });
+        document.getElementById('quiz-area').style.display = 'none';
+        document.getElementById('result-section').style.display = 'block';
+        document.getElementById('score-val').innerText = `${((score/questions.length)*100).toFixed(0)}%`;
+        document.getElementById('marks-summary').innerText = `You scored ${score} out of 30. / మీరు 30 కి ${score} మార్కులు సాధించారు.`;
+        document.getElementById('review-container').innerHTML = reviewHtml;
+        window.scrollTo(0,0);
+    }
+    window.onload = renderQuestions;
+</script>
+</body>
+</html>
